@@ -15,6 +15,9 @@ function checked(text: string): string {
   if (!/\S/.test(trimmed)) {
     throw new Error("review must not be only whitespace");
   }
+  if (/\n/.test(trimmed)) {
+    throw new Error("review must stay inside one line");
+  }
   return trimmed;
 }
 
